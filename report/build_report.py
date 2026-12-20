@@ -376,8 +376,14 @@ for tr in T[1]._tbl.findall(W("tr")):
     if any(k in label for k in CHECK):
         ch = sdt.find(".//" + qn("w14:checked"))
         ch.set(qn("w14:val"), "1")
-        for t in sdt.iter(W("t")):
-            t.text = t.text.replace("☐", "☒")
+        cs = sdt.find(".//" + qn("w14:checkedState"))        # tick (☑) instead of the template's cross (☒)
+        cs.set(qn("w14:val"), "2611"); cs.set(qn("w14:font"), "Segoe UI Symbol")
+        for r in sdt.iter(W("r")):
+            for t in r.iter(W("t")):
+                t.text = t.text.replace("☐", "☑").replace("☒", "☑")
+            for f in r.iter(W("rFonts")):
+                for a in ("ascii", "hAnsi", "cs"):
+                    f.set(W(a), "Segoe UI Symbol")
 
 for tr in T[1].rows:
     txt = tr.cells[-1].text
