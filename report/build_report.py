@@ -368,22 +368,31 @@ for row_i, (name, desig) in [(2, ("Muhammed Masum Bakaul", "Senior Lecturer, Dep
 
 # ================================================================== PROJECT INSIGHTS (checkboxes)
 CHECK = {"Artificial Intelligence and Machine Learning", "Deep Learning", "Natural Language Processing (NLP)"}
+BOX_FONT = "Wingdings 2"        # "R" = box with the tick inside it, "£" = matching empty box
+ON, OFF = "R", "\u00a3"
 for tr in T[1]._tbl.findall(W("tr")):
     label = "".join(tr.itertext())
     sdt = tr.find(W("sdt"))
     if sdt is None:
         continue
-    if any(k in label for k in CHECK):
-        ch = sdt.find(".//" + qn("w14:checked"))
-        ch.set(qn("w14:val"), "1")
-        cs = sdt.find(".//" + qn("w14:checkedState"))        # tick (☑) instead of the template's cross (☒)
-        cs.set(qn("w14:val"), "2611"); cs.set(qn("w14:font"), "Segoe UI Symbol")
-        for r in sdt.iter(W("r")):
-            for t in r.iter(W("t")):
-                t.text = t.text.replace("☐", "☑").replace("☒", "☑")
-            for f in r.iter(W("rFonts")):
-                for a in ("ascii", "hAnsi", "cs"):
-                    f.set(W(a), "Segoe UI Symbol")
+    on = any(k in label for k in CHECK)
+    sdt.find(".//" + qn("w14:checked")).set(qn("w14:val"), "1" if on else "0")
+    cs = sdt.find(".//" + qn("w14:checkedState"))
+    cs.set(qn("w14:val"), "0052"); cs.set(qn("w14:font"), BOX_FONT)
+    us = sdt.find(".//" + qn("w14:uncheckedState"))
+    us.set(qn("w14:val"), "00A3"); us.set(qn("w14:font"), BOX_FONT)
+    for r in sdt.iter(W("r")):
+        for t in r.iter(W("t")):
+            t.text = ON if on else OFF
+        for f in r.iter(W("rFonts")):
+            for a_ in ("ascii", "hAnsi", "eastAsia", "cs"):
+                f.set(W(a_), BOX_FONT)
+            f.set(W("hint"), "default")
+        rp = r.find(W("rPr"))
+        for tag in ("sz", "szCs"):
+            for old in rp.findall(W(tag)):
+                rp.remove(old)
+            z = OxmlElement("w:" + tag); z.set(W("val"), "26"); rp.append(z)
 
 for tr in T[1].rows:
     txt = tr.cells[-1].text
