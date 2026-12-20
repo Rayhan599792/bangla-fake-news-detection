@@ -1,0 +1,49 @@
+{
+  "model": "csebuetnlp/banglabert",
+  "max_len": 512,
+  "epochs": 3,
+  "lr": 2e-05,
+  "batch": 16,
+  "train_articles": 38778,
+  "train_minutes": 56.0,
+  "gpu": "Tesla T4",
+  "token_stats": {
+    "median_tokens": 292,
+    "p90_tokens": 685,
+    "pct_over_512": 19.3,
+    "pct_over_256": 59.3
+  },
+  "test_metrics": {
+    "accuracy": 0.9755,
+    "precision_fake": 0.9622,
+    "recall_fake": 0.8781,
+    "f1_fake": 0.9182,
+    "macro_f1": 0.9519,
+    "roc_auc": 0.9848
+  },
+  "test_metrics_masked": {
+    "accuracy": 0.8763,
+    "precision_fake": 0.5693,
+    "recall_fake": 0.8689,
+    "f1_fake": 0.6879,
+    "macro_f1": 0.8054,
+    "roc_auc": 0.9446
+  },
+  "shortcut_test": {
+    "macro_f1_original": 0.9519,
+    "macro_f1_masked": 0.8054,
+    "drop": 0.1465
+  },
+  "calibration": {
+    "temperature": 1.76,
+    "ece_before": 0.0208,
+    "ece_after": 0.0109
+  },
+  "recall_by_fake_subtype": {
+    "0": 0.9345,
+    "1": 0.9348,
+    "2": 0.8303
+  },
+  "best_checkpoint": "/content/drive/MyDrive/BanglaFake/banglabert_run/checkpoints/checkpoint-7272",
+  "smoke_test": false
+}

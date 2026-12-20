@@ -1,0 +1,35 @@
+%%{init: {"theme": "base", "flowchart": {"curve": "basis", "nodeSpacing": 22, "rankSpacing": 90, "padding": 10}, "themeVariables": {"fontFamily": "Segoe UI, Arial", "fontSize": "15px", "lineColor": "#555", "primaryTextColor": "#191919"}}}%%
+flowchart LR
+    U["👤<br/><b>User</b><br/>(reader / journalist)"]:::actor
+    R["👤<br/><b>Researcher / Admin</b>"]:::actor
+
+    subgraph SYS ["Bangla Fake News Detection System"]
+        direction TB
+        UC1(["Submit news text"])
+        UC2(["Try example articles"])
+        UC3(["View Fake / Real verdict"])
+        UC4(["View confidence score"])
+        UC5(["View word-level explanation"])
+        UC6(["Compare SHAP vs LIME"])
+        UC7(["Evaluate model performance"])
+        UC8(["Retrain / update model"])
+        UC9(["Manage dataset"])
+    end
+
+    U --- UC1
+    U --- UC2
+    U --- UC3
+    U --- UC5
+    R --- UC6
+    R --- UC7
+    R --- UC8
+    R --- UC9
+
+    UC3 -. "«include»" .-> UC1
+    UC3 -. "«include»" .-> UC4
+    UC5 -. "«extend»" .-> UC3
+    UC8 -. "«include»" .-> UC9
+
+    classDef actor fill:#ffffff,stroke:#ffffff,color:#191919,font-size:15px
+    classDef default fill:#dbeafc,stroke:#257de0,stroke-width:1.5px,color:#191919
+    style SYS fill:#fafafa,stroke:#666,stroke-width:1.5px

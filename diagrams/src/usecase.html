@@ -1,0 +1,86 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;background:#fff}
+  svg{display:block;font-family:"Segoe UI",Arial,sans-serif}
+  .sys{fill:#fafafa;stroke:#555;stroke-width:1.5}
+  .uc{fill:#dbeafc;stroke:#257de0;stroke-width:1.8}
+  .t{font-size:16px;fill:#191919;text-anchor:middle;dominant-baseline:middle}
+  .title{font-size:18px;font-weight:600;fill:#191919;text-anchor:middle}
+  .actor{stroke:#191919;stroke-width:2.2;fill:none}
+  .an{font-size:16px;font-weight:600;fill:#191919;text-anchor:middle}
+  .as{font-size:14px;fill:#555;text-anchor:middle}
+  .assoc{stroke:#333;stroke-width:1.6}
+  .dep{stroke:#555;stroke-width:1.5;stroke-dasharray:6 4;fill:none;marker-end:url(#arrow)}
+  .st{font-size:13.5px;fill:#555;text-anchor:middle;font-style:italic}
+</style></head>
+<body>
+<svg width="1120" height="700" viewBox="0 0 1120 700" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10" fill="none" stroke="#555" stroke-width="1.6"/>
+    </marker>
+  </defs>
+
+  <!-- system boundary -->
+  <rect class="sys" x="250" y="20" width="620" height="660" rx="6"/>
+  <text class="title" x="560" y="52">Bangla Fake News Detection System</text>
+
+  <!-- actor: User (left) -->
+  <g transform="translate(120,215)">
+    <circle class="actor" cx="0" cy="0" r="16"/>
+    <line class="actor" x1="0" y1="16" x2="0" y2="62"/>
+    <line class="actor" x1="-28" y1="34" x2="28" y2="34"/>
+    <line class="actor" x1="0" y1="62" x2="-22" y2="98"/>
+    <line class="actor" x1="0" y1="62" x2="22" y2="98"/>
+    <text class="an" x="0" y="124">User</text>
+    <text class="as" x="0" y="144">(reader / journalist)</text>
+  </g>
+
+  <!-- actor: Researcher / Admin (right) -->
+  <g transform="translate(1000,420)">
+    <circle class="actor" cx="0" cy="0" r="16"/>
+    <line class="actor" x1="0" y1="16" x2="0" y2="62"/>
+    <line class="actor" x1="-28" y1="34" x2="28" y2="34"/>
+    <line class="actor" x1="0" y1="62" x2="-22" y2="98"/>
+    <line class="actor" x1="0" y1="62" x2="22" y2="98"/>
+    <text class="an" x="0" y="124">Researcher /</text>
+    <text class="an" x="0" y="144">Admin</text>
+  </g>
+
+  <!-- user associations (actor body ~ x=148,y=250) -->
+  <line class="assoc" x1="150" y1="245" x2="290" y2="120"/>
+  <line class="assoc" x1="150" y1="250" x2="290" y2="210"/>
+  <line class="assoc" x1="150" y1="255" x2="290" y2="300"/>
+  <line class="assoc" x1="150" y1="260" x2="290" y2="390"/>
+
+  <!-- admin associations (actor body ~ x=970,y=455) -->
+  <line class="assoc" x1="970" y1="450" x2="840" y2="410"/>
+  <line class="assoc" x1="970" y1="455" x2="840" y2="500"/>
+  <line class="assoc" x1="970" y1="460" x2="840" y2="590"/>
+
+  <!-- left column use cases -->
+  <ellipse class="uc" cx="410" cy="120" rx="122" ry="32"/><text class="t" x="410" y="120">Submit news text</text>
+  <ellipse class="uc" cx="410" cy="210" rx="122" ry="32"/><text class="t" x="410" y="210">View Fake / Real verdict</text>
+  <ellipse class="uc" cx="410" cy="300" rx="122" ry="32"/>
+  <text class="t" x="410" y="291">View word-level</text><text class="t" x="410" y="311">explanation</text>
+  <ellipse class="uc" cx="410" cy="390" rx="122" ry="32"/><text class="t" x="410" y="390">Try example articles</text>
+  <ellipse class="uc" cx="410" cy="590" rx="122" ry="32"/><text class="t" x="410" y="590">Manage dataset</text>
+
+  <!-- right column use cases -->
+  <ellipse class="uc" cx="718" cy="210" rx="122" ry="32"/><text class="t" x="718" y="210">View confidence score</text>
+  <ellipse class="uc" cx="718" cy="410" rx="122" ry="32"/><text class="t" x="718" y="410">Compare SHAP vs LIME</text>
+  <ellipse class="uc" cx="718" cy="500" rx="122" ry="32"/><text class="t" x="718" y="500">Evaluate model performance</text>
+  <ellipse class="uc" cx="718" cy="590" rx="122" ry="32"/><text class="t" x="718" y="590">Retrain / update model</text>
+
+  <!-- relationships -->
+  <path class="dep" d="M410,178 L410,154"/>
+  <text class="st" x="470" y="167">«include»</text>
+  <path class="dep" d="M532,210 L594,210"/>
+  <text class="st" x="563" y="196">«include»</text>
+  <path class="dep" d="M410,268 L410,244"/>
+  <text class="st" x="468" y="257">«extend»</text>
+  <path class="dep" d="M596,590 L534,590"/>
+  <text class="st" x="565" y="574">«include»</text>
+</svg>
+</body></html>

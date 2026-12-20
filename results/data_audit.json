@@ -1,0 +1,94 @@
+{
+  "ds1_raw": {
+    "rows": 60544,
+    "rows_per_split": {
+      "train": 42380,
+      "val": 9082,
+      "test": 9082
+    },
+    "orig_label_counts": {
+      "0": 2182,
+      "1": 3017,
+      "2": 6667,
+      "3": 48678
+    },
+    "empty_content": 2,
+    "duplicate_articles": 3311
+  },
+  "ds1_provided_split_leakage": {
+    "train_test_shared_articles": 660,
+    "train_val_shared_articles": 681,
+    "val_test_shared_articles": 150
+  },
+  "ds2": {
+    "rows": 11839,
+    "label_counts (1=real,0=fake)": {
+      "1": 6000,
+      "0": 5839
+    },
+    "categories": {
+      "National": 3693,
+      "Miscellaneous": 1683,
+      "International": 1534,
+      "Sports": 1380,
+      "Editorial": 765,
+      "Politics": 728,
+      "Entertainment": 725,
+      "Lifestyle": 370,
+      "Education": 277,
+      "Crime": 239,
+      "Finance": 235,
+      "Technology": 203,
+      "religious": 6,
+      "science": 1
+    },
+    "headlines_also_in_ds1": 11450,
+    "label_conflicts_with_ds1": 1818,
+    "decision": "Not merged: almost entirely a re-labelled subset of BanFakeNews-2.0 with conflicting labels."
+  },
+  "cleaning": {
+    "removed_empty": 2,
+    "removed_non_bangla": 18,
+    "removed_non_bangla_by_label (0=Real,1=Fake)": {
+      "0": 11,
+      "1": 7
+    },
+    "removed_conflicting_label_rows": 3609,
+    "removed_duplicates": 1517,
+    "final_rows": 55398,
+    "final_label_counts (0=Real,1=Fake)": {
+      "0": 46702,
+      "1": 8696
+    },
+    "fake_subtype_counts": {
+      "0": 1523,
+      "1": 2406,
+      "2": 4767
+    }
+  },
+  "new_split": {
+    "train": {
+      "rows": 38778,
+      "fake": 6087,
+      "real": 32691,
+      "fake_pct": 15.7
+    },
+    "val": {
+      "rows": 8310,
+      "fake": 1305,
+      "real": 7005,
+      "fake_pct": 15.7
+    },
+    "test": {
+      "rows": 8310,
+      "fake": 1304,
+      "real": 7006,
+      "fake_pct": 15.69
+    },
+    "leakage_check": {
+      "train_test": 0,
+      "train_val": 0,
+      "val_test": 0
+    }
+  }
+}

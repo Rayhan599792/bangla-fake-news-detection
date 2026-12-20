@@ -1,0 +1,21 @@
+# environment
+.venv/
+__pycache__/
+*.pyc
+
+# datasets (large; download from the dataset page, see README)
+data/
+archive/
+archive (1)/
+
+# local tools and temporary files
+diagrams/.tools/
+report/_img/
+~$*
+
+# documents not part of the code
+*.pptx
+project proposal .pdf
+project Evaluation .pdf
+FYDP (Phase-I) Progress Report (With Sign).pdf
+2. Phase-I Progress Report Tamplate. (1).docx

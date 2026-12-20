@@ -1,0 +1,26 @@
+%%{init: {"theme": "base", "flowchart": {"curve": "linear", "nodeSpacing": 40, "rankSpacing": 30, "padding": 10, "wrappingWidth": 360}, "themeVariables": {"fontFamily": "Segoe UI, Arial", "fontSize": "15px", "lineColor": "#555", "primaryColor": "#dbeafc", "primaryBorderColor": "#257de0", "primaryTextColor": "#191919"}}}%%
+flowchart TB
+    S(( )):::start
+    A1(["Open the web application"])
+    A2(["Paste a Bangla news headline and text<br/>or choose an example article"])
+    A3(["Click <b>Analyze</b>"])
+    D1{"Input valid?<br/>(not empty, mostly Bangla,<br/>long enough)"}
+    E1(["Show error message"]):::err
+    A4(["Clean & normalise text"])
+    A5(["Tokenise and run the model"])
+    A6(["Compute Fake / Real probability"])
+    A7(["Generate word-level explanation<br/>(word weights → SHAP / LIME)"])
+    A8(["Display verdict, confidence,<br/>highlighted text and top words"])
+    D2{"Analyze another<br/>article?"}
+    X((( ))):::stop
+
+    S --> A1 --> A2 --> A3 --> D1
+    D1 -- No --> E1 --> A2
+    D1 -- Yes --> A4 --> A5 --> A6 --> A7 --> A8 --> D2
+    D2 -- Yes --> A2
+    D2 -- No --> X
+
+    classDef start fill:#191919,stroke:#191919
+    classDef stop fill:#191919,stroke:#191919,stroke-width:3px
+    classDef err fill:#fde2e2,stroke:#ec4647,color:#191919
+    classDef default fill:#dbeafc,stroke:#257de0,stroke-width:1.5px,color:#191919

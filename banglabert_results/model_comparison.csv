@@ -1,0 +1,6 @@
+,accuracy,precision_fake,recall_fake,f1_fake,macro_f1,roc_auc
+Logistic Regression,0.9472,0.8376,0.8229,0.8302,0.8994,0.9618
+Linear SVM,0.9461,0.8323,0.8221,0.8272,0.8976,0.9616
+Complement Naive Bayes,0.9227,0.7308,0.8037,0.7655,0.8596,0.9196
+Random Forest,0.9483,0.9335,0.7216,0.814,0.892,0.9273
+BanglaBERT,0.9755,0.9622,0.8781,0.9182,0.9519,0.9848

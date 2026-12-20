@@ -1,0 +1,13 @@
+{
+  "tfidf_features": 200000,
+  "source_cue_hit_rate_by_split": {
+    "train": 0.4446593429264016,
+    "val": 0.4415162454873646,
+    "test": 0.4571600481347774
+  },
+  "source_cue_hit_rate_train_by_label (0=Real,1=Fake)": {
+    "0": 0.46581627971001194,
+    "1": 0.33103334976178744
+  },
+  "best_model_by_val_macro_f1": "Logistic Regression"
+}

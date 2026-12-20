@@ -1,0 +1,98 @@
+{
+  "like_for_like_shortcut_test": {
+    "LR original": {
+      "articles": 8310,
+      "fake": 1304,
+      "macro_f1": 0.8993,
+      "precision_fake": 0.837,
+      "recall_fake": 0.8229
+    },
+    "LR masked test only (sources+bylines+dates)": {
+      "articles": 8310,
+      "fake": 1304,
+      "macro_f1": 0.8816,
+      "precision_fake": 0.786,
+      "recall_fake": 0.8167
+    },
+    "LR masked test only (sources+bylines, no dates)": {
+      "articles": 8310,
+      "fake": 1304,
+      "macro_f1": 0.8868,
+      "precision_fake": 0.8011,
+      "recall_fake": 0.8183
+    },
+    "BanglaBERT original": {
+      "articles": 8310,
+      "fake": 1304,
+      "macro_f1": 0.9519,
+      "precision_fake": 0.9622,
+      "recall_fake": 0.8781
+    },
+    "BanglaBERT masked test only (sources+bylines+dates)": {
+      "articles": 8310,
+      "fake": 1304,
+      "macro_f1": 0.8054,
+      "precision_fake": 0.5693,
+      "recall_fake": 0.8689
+    }
+  },
+  "masked_drop_breakdown": {
+    "articles_with_source_or_byline_cue_pct": 45.7,
+    "BanglaBERT original | with cue": {
+      "articles": 3799,
+      "fake": 457,
+      "macro_f1": 0.9754,
+      "precision_fake": 0.975,
+      "recall_fake": 0.9387
+    },
+    "BanglaBERT masked | with cue": {
+      "articles": 3799,
+      "fake": 457,
+      "macro_f1": 0.6869,
+      "precision_fake": 0.3528,
+      "recall_fake": 0.9125
+    },
+    "BanglaBERT original | no cue": {
+      "articles": 4511,
+      "fake": 847,
+      "macro_f1": 0.9372,
+      "precision_fake": 0.9547,
+      "recall_fake": 0.8453
+    },
+    "BanglaBERT masked | no cue (only dates/numbers removed)": {
+      "articles": 4511,
+      "fake": 847,
+      "macro_f1": 0.9175,
+      "precision_fake": 0.8861,
+      "recall_fake": 0.8453
+    },
+    "real_articles_flipped_to_fake": 818,
+    "real_articles_total": 7006,
+    "flipped_real_with_source_cue_pct": 92.3,
+    "median_digits_flipped_real": 17.0,
+    "median_digits_all_real": 11.0
+  },
+  "stopword_artifact": {
+    "BanglaBERT natural text only": {
+      "articles": 8111,
+      "fake": 1124,
+      "macro_f1": 0.9453,
+      "precision_fake": 0.9555,
+      "recall_fake": 0.8594
+    },
+    "BanglaBERT stripped only": {
+      "articles": 199,
+      "fake": 180,
+      "macro_f1": 0.9858,
+      "precision_fake": 1.0,
+      "recall_fake": 0.9944
+    },
+    "LR natural text only": {
+      "articles": 8111,
+      "fake": 1124,
+      "macro_f1": 0.8858,
+      "precision_fake": 0.8105,
+      "recall_fake": 0.7954
+    }
+  }
+}

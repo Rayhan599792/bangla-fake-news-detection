@@ -1,0 +1,46 @@
+%%{init: {"theme": "base", "flowchart": {"curve": "basis", "nodeSpacing": 30, "rankSpacing": 38, "padding": 12, "wrappingWidth": 380}, "themeVariables": {"fontFamily": "Segoe UI, Arial", "fontSize": "15px", "lineColor": "#555", "primaryTextColor": "#191919"}}}%%
+flowchart TB
+    A["<b>1. Data Collection</b><br/>BanFakeNews-2.0 (60,544 articles)<br/>+ secondary Bengali Fake News set (audit)"]
+    B["<b>2. Data Audit & Cleaning</b><br/>Unicode NFC, URL/HTML removal,<br/>non-Bangla filter, duplicate &<br/>contradictory-label removal"]
+    C["<b>3. Leakage-free Split</b><br/>Stratified 70 / 15 / 15<br/>55,398 articles · 15.7% fake"]
+    D["<b>4. Exploratory Analysis</b><br/>class balance, length,<br/>distinctive words, source cues"]
+
+    subgraph M ["5. Modelling"]
+        direction LR
+        E["<b>Baselines</b><br/>TF-IDF + LR / SVM /<br/>Naive Bayes / Random Forest"]
+        F["<b>BanglaBERT</b><br/>fine-tuned, class-weighted loss,<br/>max 512 tokens"]
+    end
+
+    G["<b>6. Evaluation</b><br/>Accuracy, Precision, Recall,<br/>F1, Macro-F1, ROC-AUC, Confusion Matrix"]
+
+    subgraph R ["7. Reliability & Explainability"]
+        direction LR
+        H["<b>Reliability</b><br/>calibration (ECE, temperature<br/>scaling) + shortcut masking test"]
+        I["<b>Explainability</b><br/>SHAP & LIME word-level<br/>explanations, compared"]
+    end
+
+    J["<b>8. Web Application</b><br/>Streamlit: verdict + confidence<br/>+ highlighted influential words"]
+
+    A --> B --> C --> D --> M
+    E --> G
+    F --> G
+    G --> R
+    H --> J
+    I --> J
+
+    subgraph L [" "]
+        direction LR
+        L1["Completed"]:::done
+        L2["In progress"]:::wip
+        L3["Planned (Phase II)"]:::plan
+    end
+
+    classDef done fill:#dbeafc,stroke:#257de0,stroke-width:2px,color:#191919
+    classDef wip fill:#fff1d6,stroke:#d28e05,stroke-width:2px,color:#191919
+    classDef plan fill:#f4f4f4,stroke:#9aa5b1,stroke-width:2px,stroke-dasharray:6 4,color:#444
+    class A,B,C,D,E,F,G,H done
+    class J wip
+    class I plan
+    style M fill:#ffffff,stroke:#bbbbbb,stroke-width:1px
+    style R fill:#ffffff,stroke:#bbbbbb,stroke-width:1px
+    style L fill:#ffffff,stroke:#ffffff

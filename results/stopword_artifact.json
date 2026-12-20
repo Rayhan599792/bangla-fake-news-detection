@@ -1,0 +1,32 @@
+{
+  "definition": "content where <1% of Bangla tokens are among 20 common function words",
+  "by_group_pct": {
+    "real": 0.4,
+    "fake_subtype_0": 16.4,
+    "fake_subtype_1": 14.5,
+    "fake_subtype_2": 12.9
+  },
+  "lr_test_breakdown": {
+    "all test": {
+      "articles": 8310,
+      "fake": 1304,
+      "macro_f1": 0.8993,
+      "recall_fake": 0.8229,
+      "precision_fake": 0.837
+    },
+    "natural text only": {
+      "articles": 8111,
+      "fake": 1124,
+      "macro_f1": 0.8858,
+      "recall_fake": 0.7954,
+      "precision_fake": 0.8105
+    },
+    "stopword-stripped only": {
+      "articles": 199,
+      "fake": 180,
+      "macro_f1": 0.9858,
+      "recall_fake": 0.9944,
+      "precision_fake": 1.0
+    }
+  }
+}

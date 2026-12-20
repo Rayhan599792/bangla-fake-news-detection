@@ -1,0 +1,9 @@
+{
+  "sample": 3000,
+  "median_tokens": 292,
+  "p90_tokens": 685,
+  "pct_over_512": 19.3,
+  "pct_over_256": 59.3,
+  "pct_over_512_fake": 19.9,
+  "pct_over_512_real": 19.1
+}
