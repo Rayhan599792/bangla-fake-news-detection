@@ -768,8 +768,10 @@ refs = [
     "doi: 10.18653/v1/2020.emnlp-demos.6.",
     "A. Paszke et al., “PyTorch: An imperative style, high-performance deep learning library,” in "
     "Advances in Neural Information Processing Systems 32 (NeurIPS), 2019, pp. 8024–8035.",
-    "BanFakeNews-2.0 dataset (cleaned train/validation/test release), Kaggle. [Online]. Available: "
-    "[ADD DATASET LINK]",
+    "H. M. Shibu, S. Datta, M. S. Miah, N. Sami, M. S. Chowdhury, and M. S. Islam, “From scarcity to "
+    "capability: Empowering fake news detection in low-resource languages with LLMs,” in Proc. 1st Workshop on "
+    "Natural Language Processing for Indo-Aryan and Dravidian Languages (IndoNLP), 2025. Dataset "
+    "(BanFakeNews-2.0): Mendeley Data, doi: 10.17632/kjh887ct4j.1.",
 ]
 h = heading("References")
 node = h._p.getnext()

@@ -57,7 +57,7 @@ streamlit run app/app.py
 
 ## Data
 
-The project uses the **BanFakeNews-2.0** dataset (Kaggle). The dataset is not included in this repository because of its size. To re-run the scripts, download it into `archive/`, then run `code/01_data_prep.py`.
+The project uses the **BanFakeNews-2.0** dataset ([paper](https://aclanthology.org/2025.indonlp-1.12), [data](https://data.mendeley.com/datasets/kjh887ct4j)). The dataset is not included in this repository because of its size. To re-run the scripts, download it into `archive/`, then run `code/01_data_prep.py`.
 
 ## Phase II plan
 
