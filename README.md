@@ -6,6 +6,8 @@ Final Year Design Project (FYDP), Department of CSE, Daffodil International Univ
 - **Supervisor:** Muhammed Masum Bakaul, Senior Lecturer
 - **Co-supervisor:** Tapasy Rabeya, Lecturer
 
+**Live demo:** https://bangla-fake-news-detection.streamlit.app/
+
 The project detects whether a Bangla news article is **fake or real**, explains each decision at word level, and checks that the model is **reliable**: no data leakage, calibrated confidence and no shortcut cues.
 
 ## Phase-I results
@@ -27,6 +29,8 @@ Key findings:
 - **Shortcut test.** When publisher names, bylines and dates are masked, BanglaBERT's macro-F1 drops from 0.952 to 0.805. Logistic Regression drops only from 0.899 to 0.882. BanglaBERT therefore partly relies on news-agency bylines, and fixing this is the first task of Phase II.
 
 ## Web application
+
+**Live demo: https://bangla-fake-news-detection.streamlit.app/**
 
 The Phase-I prototype runs the TF-IDF + Logistic Regression model. It shows the verdict, the model's confidence and the words that pushed the decision towards Fake (orange) or Real (blue).
 
